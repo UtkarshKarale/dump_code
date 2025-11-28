@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Dashboard - ReelsEarner</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+  <!-- Navbar -->
+  <nav class="bg-white shadow px-10 py-4 flex justify-between items-center">
+    <h1 class="text-2xl font-bold text-blue-600">ReelsEarner</h1>
+
+
+   
+  </nav>
+
+  <!-- MAIN BODY -->
+  <div class="max-w-6xl mx-auto py-10 px-5">
+
+    <!-- USER INFO -->
+    <div class="bg-white shadow-md rounded-xl p-6 mb-10">
+      <h2 class="text-xl font-semibold mb-4">👤 User Information</h2>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        
+        <!-- EMAIL -->
+        <div
+          class="p-4 rounded-lg border"
+        >
+          <p class="text-gray-600 text-sm">Email</p>
+          <p id="userEmail" class="text-xl font-bold text-gray-900">Loading...</p>
+        </div>
+
+        <!-- EARNINGS -->
+        <div
+          class="p-4 rounded-lg border"
+        >
+          <p class="text-gray-600 text-sm">Earnings</p>
+          <p id="userEarnings" class="text-3xl font-extrabold text-green-600">$0.00</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- INSTAGRAM LINK CARD -->
+    <div class="bg-white shadow-md rounded-xl p-6 mb-10">
+      <h2 class="text-xl font-semibold mb-4">📷 Instagram Account</h2>
+
+      <div class="p-5 border rounded-xl bg-gray-50">
+        <p class="text-gray-600 text-sm">Status</p>
+
+        <p id="instaStatus" class="text-xl font-bold text-gray-900 mb-4">
+          Not Linked
+        </p>
+
+        <a id="linkButton"
+           href="#"
+           class="inline-block px-6 py-3 rounded-lg text-white bg-blue-600 hover:bg-blue-700 font-semibold transition">
+          Link Instagram Account
+        </a>
+      </div>
+    </div>
+
+    <!-- TASK SECTION -->
+    <div class="bg-white shadow-md rounded-xl p-6">
+      <h2 class="text-xl font-semibold mb-4">🔥 Earn More</h2>
+      <p class="text-gray-600">Complete simple tasks and earn money.</p>
+
+      <div class="mt-6 grid md:grid-cols-3 gap-6">
+
+        <div class="p-5 border rounded-xl shadow-sm bg-gray-50">
+          <h3 class="font-bold mb-2">Follow Our Instagram</h3>
+          <p class="text-sm text-gray-600 mb-4">Earn ₹5 for following.</p>
+         
+        </div>
+
+        <div class="p-5 border rounded-xl shadow-sm bg-gray-50">
+          <h3 class="font-bold mb-2">Watch Reels</h3>
+          <p class="text-sm text-gray-600 mb-4">Earn by watching reels.</p>
+          
+        </div>
+
+        <div class="p-5 border rounded-xl shadow-sm bg-gray-50">
+          <h3 class="font-bold mb-2">Daily Bonus</h3>
+          <p class="text-sm text-gray-600 mb-4">Earn a daily reward.</p>
+          
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    // Get user ID from URL
+    const userId = new URLSearchParams(location.search).get("user");
+    if (!userId) location.href = "/login.html";
+
+    // Link Instagram button
+    document.getElementById("linkButton").href = `/instagram.html?user=${userId}`;
+
+    // Load user data
+    fetch(`/api/get-user?user=${userId}`)
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById("userEmail").innerText = data.email;
+        document.getElementById("userEarnings").innerText = "₹" + data.earning_money;
+
+        if (data.insta) {
+          document.getElementById("instaStatus").innerText = data.insta;
+          document.getElementById("linkButton").innerText = "Update Instagram Account";
+          document.getElementById("linkButton").classList.remove("bg-blue-600");
+          document.getElementById("linkButton").classList.add("bg-green-600");
+        }
+      });
+  </script>
+
+</b

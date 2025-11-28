@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dump-code",
+  "main": "src/index.js",
+  "compatibility_date": "2025-11-27",
+
+  "observability": {
+    "enabled": true
+  },
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "auth_db",
+      "database_id": "6dc6d281-79b9-4286-9d54-cd1f99370987"
+    }
+  ],
+
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  }
+}
